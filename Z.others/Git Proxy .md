@@ -16,7 +16,7 @@
    ```bash
    # 设置代理（把 127.0.0.1:7890 换成你的实际代理地址）
    git config --global http.proxy http://127.0.0.1:7890
-   git config --global https.proxy http://127.0.0.1:7890
+   git config --global https.proxy https://127.0.0.1:7890
    ```
 
 3. **取消代理**：
