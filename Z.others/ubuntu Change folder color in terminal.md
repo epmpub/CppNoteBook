@@ -52,6 +52,6 @@ DIR 01;34
 
 Change it, for example:
 
-```
+```gogo
 DIR 01;32   # green folders
 ```
