@@ -1,0 +1,54 @@
+### NTP 类似的四时间戳
+
+例如 Go Server：
+
+```
+Android                         Server
+
+t1  ------------------------>
+
+                             t2
+
+                             t3
+    <------------------------
+
+t4
+```
+
+然后：
+
+Android端计算 ??
+
+
+
+```
+RTT =
+(t4 - t1) - (t3 - t2)
+
+offset =
+((t2 - t1) + (t3 - t4)) / 2
+```
+
+
+
+
+
+2026-09-27 10:54:40.495 31797-31797 NDK_CPP                 com.example.helloworld               D  Sync android CLOCK_REALTIME
+2026-09-27 10:54:40.496 31797-31797 NDK_CPP                 com.example.helloworld               D  T1 = 1790477680496226365
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  T1 = 1790477680496226365
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  T2 = 1790477680429761400
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  T3 = 1790477680429761400
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  T4 = 1790477680520800532
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  RTT = 24.574 ms
+2026-09-27 10:54:40.520 31797-31797 NDK_CPP                 com.example.helloworld               D  Clock offset = -78.752 ms
+
+
+
+t4 - t1 =  24574167 / 1000000 = 24.574 ms
+
+(t2- t1) = -66464965
+
+(t3 - t4) = -91039132
+
+( -66464965 +   -91039132 ) / 2 = -78752048.5 / 1000000 = -78.752ms
+

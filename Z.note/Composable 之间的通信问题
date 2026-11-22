@@ -1,0 +1,43 @@
+State Hoisting → ViewModel + StateFlow → Channel
+
+```
+                 Android UI
+                     │
+          ┌──────────┴──────────┐
+          │                     │
+    简单 UI 状态             复杂业务状态
+          │                     │
+          ▼                     ▼
+   State Hoisting          ViewModel
+                                │
+                         ┌──────┴──────┐
+                         │             │
+                     StateFlow      Channel
+                         │             │
+                     当前状态       一次性事件
+                         │             │
+                         ▼             ▼
+                       Compose UI
+```
+
+所以我前面写：
+
+```
+State Hoisting → ViewModel + StateFlow → Channel
+```
+
+**不是说这是 Composable 通信的三个层级。**更准确的理解应该是：
+
+```
+State Hoisting
+    = Composable 之间共享状态/传递事件
+
+ViewModel + StateFlow
+    = UI 与业务层之间共享状态
+
+Channel
+    = 一次性事件/消息传递
+```
+
+对于你现在的学习顺序，我建议先把 **State Hoisting** 搞懂。它是最简单、最能帮助你理解 Compose 数据流的基础。之后再理解为什么项目变大以后，需要把 State 从 Composable 提升到 ViewModel。
+

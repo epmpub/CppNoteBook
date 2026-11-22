@@ -1,0 +1,1424 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'><style type='text/css'>html {overflow-x: initial !important;}</style>
+<style type='text/css'  id="style-base">:root { --bg-color: #ffffff; --text-color: #333333; --select-text-bg-color: #B5D6FC; --select-text-font-color: auto; --monospace: "Lucida Console",Consolas,"Courier",monospace; --title-bar-height: 20px; }
+.mac-os-11 { --title-bar-height: 28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI Emoji", "SF Pro", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5 { white-space: pre-wrap; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p *, #write.first-line-indent svg * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+img:not([height]) { height: auto; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; position: relative; }
+#write svg h1, #write svg h2, #write svg h3, #write svg h4, #write svg h5, #write svg h6, #write svg p { position: static; }
+svg sub, svg sup { position: static; }
+.nodeLabel p { padding-right: 2px; padding-left: 2px; }
+.typora-export .nodeLabel p { padding-right: 0px; padding-left: 0px; }
+foreignobject { overflow: visible; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+li p { orphans: 1; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; border-color: transparent !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  #write > p:nth-child(1) { margin-top: 0px; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+  figure { overflow-x: visible; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.mermaid-svg { margin: auto; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex: 2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; overflow-wrap: anywhere; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+mjx-container { break-inside: avoid; }
+.md-alert.md-alert-note { border-left-color: rgb(9, 105, 218); }
+.md-alert.md-alert-important { border-left-color: rgb(130, 80, 223); }
+.md-alert.md-alert-warning { border-left-color: rgb(154, 103, 0); }
+.md-alert.md-alert-tip { border-left-color: rgb(31, 136, 61); }
+.md-alert.md-alert-caution { border-left-color: rgb(207, 34, 46); }
+.md-alert { padding: 0px 1em; margin-bottom: 16px; color: inherit; border-left: 0.25em solid rgb(0, 0, 0); }
+.md-alert-text-note { color: rgb(9, 105, 218); }
+.md-alert-text-important { color: rgb(130, 80, 223); }
+.md-alert-text-warning { color: rgb(154, 103, 0); }
+.md-alert-text-tip { color: rgb(31, 136, 61); }
+.md-alert-text-caution { color: rgb(207, 34, 46); }
+.md-alert-text { font-size: 0.9rem; font-weight: 700; }
+.md-alert-text svg { fill: currentcolor; position: relative; top: 0.125em; margin-right: 1ch; overflow: visible; }
+.md-alert-text-container::after { content: attr(data-text); text-transform: capitalize; pointer-events: none; margin-right: 1ch; }
+
+</style>
+<style type='text/css'  id="style-theme_css">:root {
+  --mermaid-theme: night;
+}
+
+[lang='mermaid'] .label {
+  color: #333;
+}
+
+/* CSS Document */
+
+/** code highlight */
+
+.cm-s-inner .cm-variable,
+.cm-s-inner .cm-operator,
+.cm-s-inner .cm-property {
+    color: #b8bfc6;
+}
+
+.cm-s-inner .cm-keyword {
+    color: #C88FD0;
+}
+
+.cm-s-inner .cm-tag {
+    color: #7DF46A;
+}
+
+.cm-s-inner .cm-attribute {
+    color: #7575E4;
+}
+
+.CodeMirror div.CodeMirror-cursor {
+    border-left: 1px solid #b8bfc6;
+    z-index: 3;
+}
+
+.cm-s-inner .cm-string {
+    color: #D26B6B;
+}
+
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment {
+    color: #DA924A;
+}
+
+.cm-s-inner .cm-header,
+.cm-s-inner .cm-def,
+.cm-s-inner.cm-header,
+.cm-s-inner.cm-def {
+    color: #8d8df0;
+}
+
+.cm-s-inner .cm-quote,
+.cm-s-inner.cm-quote {
+    color: #57ac57;
+}
+
+.cm-s-inner .cm-hr {
+    color: #d8d5d5;
+}
+
+.cm-s-inner .cm-link {
+    color: #d3d3ef;
+}
+
+.cm-s-inner .cm-negative {
+    color: #d95050;
+}
+
+.cm-s-inner .cm-positive {
+    color: #50e650;
+}
+
+.cm-s-inner .cm-string-2 {
+    color: #f50;
+}
+
+.cm-s-inner .cm-meta,
+.cm-s-inner .cm-qualifier {
+    color: #b7b3b3;
+}
+
+.cm-s-inner .cm-builtin {
+    color: #f3b3f8;
+}
+
+.cm-s-inner .cm-bracket {
+    color: #997;
+}
+
+.cm-s-inner .cm-atom,
+.cm-s-inner.cm-atom {
+    color: #84B6CB;
+}
+
+.cm-s-inner .cm-number {
+    color: #64AB8F;
+}
+
+.cm-s-inner .cm-variable {
+    color: #b8bfc6;
+}
+
+.cm-s-inner .cm-variable-2 {
+    color: #9FBAD5;
+}
+
+.cm-s-inner .cm-variable-3 {
+    color: #1cc685;
+}
+
+.CodeMirror-selectedtext,
+.CodeMirror-selected {
+    background: #4a89dc;
+    color: #fff !important;
+    text-shadow: none;
+}
+
+.CodeMirror-gutters {
+    border-right: none;
+}
+
+/* CSS Document */
+
+/** markdown source **/
+.cm-s-typora-default .cm-header, 
+.cm-s-typora-default .cm-property
+{
+    color: #cebcca;
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor{
+    border-left: 3px solid #b8bfc6;
+}
+
+.cm-s-typora-default .cm-comment {
+    color: #9FB1FF;
+}
+
+.cm-s-typora-default .cm-string {
+    color: #A7A7D9
+}
+
+.cm-s-typora-default .cm-atom, .cm-s-typora-default .cm-number {
+    color: #848695;
+    font-style: italic;
+}
+
+.cm-s-typora-default .cm-link {
+    color: #95B94B;
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: rgba(51, 51, 51, 0.72);
+}
+
+.cm-s-typora-default .cm-comment, .cm-s-typora-default .cm-code {
+	color: #8aa1e1;
+}@import "";
+@import "";
+@import "";
+
+:root {
+    --bg-color:  #363B40;
+    --side-bar-bg-color: #2E3033;
+    --text-color: #b8bfc6;
+
+    --select-text-bg-color:#4a89dc;
+
+    --item-hover-bg-color: #0a0d16;
+    --control-text-color: #b7b7b7;
+    --control-text-hover-color: #eee;
+    --window-border: 1px solid #555;
+
+    --active-file-bg-color: rgb(34, 34, 34);
+    --active-file-border-color: #8d8df0;
+
+    --primary-color: #a3d5fe;
+
+    --active-file-text-color: white;
+    --item-hover-bg-color: #70717d;
+    --item-hover-text-color: white;
+    --primary-color: #6dc1e7;
+
+    --rawblock-edit-panel-bd: #333;
+
+    --search-select-bg-color: #428bca;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+html,
+body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    background: #363B40;
+    background: var(--bg-color);
+    fill: currentColor;
+    line-height: 1.625rem;
+}
+
+#write {
+    max-width: 914px;
+}
+
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+div.code-tooltip-content {
+    color: #b8bfc6;
+    border-color: transparent;
+}
+
+div.code-tooltip,
+.md-hover-tip .md-arrow:after {
+    background: #333;
+}
+
+.native-window #md-notification {
+    border: 1px solid #70717d;
+}
+
+.popover.bottom > .arrow:after {
+    border-bottom-color: #333;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', 'SF Pro',  sans-serif;
+}
+
+hr {
+    height: 2px;
+    border: 0;
+    margin: 24px 0 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Lucida Grande", "Corbel", sans-serif;
+    font-weight: normal;
+    clear: both;
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+    margin: 0;
+    padding: 0;
+    color: #DEDEDE
+}
+
+h1 {
+    font-size: 2.5rem;
+    /* 36px */
+    line-height: 2.75rem;
+    /* 40px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-size: 1.63rem;
+    /* 24px */
+    line-height: 1.875rem;
+    /* 30px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 1.17rem;
+    /* 18px */
+    line-height: 1.5rem;
+    /* 24px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    letter-spacing: -1px;
+    font-weight: bold;
+}
+
+h4 {
+    font-size: 1.12rem;
+    /* 16px */
+    line-height: 1.375rem;
+    /* 22px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    color: white;
+}
+
+h5 {
+    font-size: 0.97rem;
+    /* 16px */
+    line-height: 1.25rem;
+    /* 22px */
+    margin-bottom: 1.5rem;
+    /* 24px */
+    font-weight: bold;
+}
+
+h6 {
+    font-size: 0.93rem;
+    /* 16px */
+    line-height: 1rem;
+    /* 16px */
+    margin-bottom: 0.75rem;
+    color: white;
+}
+
+@media (min-width: 980px) {
+    h3.md-focus:before,
+    h4.md-focus:before,
+    h5.md-focus:before,
+    h6.md-focus:before {
+        color: #ddd;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        position: absolute;
+        left: -1.642857143rem;
+        top: .357142857rem;
+        float: left;
+        font-size: 9px;
+        padding-left: 2px;
+        padding-right: 2px;
+        vertical-align: bottom;
+        font-weight: normal;
+        line-height: normal;
+    }
+
+    h3.md-focus:before {
+        content: 'h3';
+    }
+
+    h4.md-focus:before {
+        content: 'h4';
+    }
+
+    h5.md-focus:before {
+        content: 'h5';
+        top: 0px;
+    }
+
+    h6.md-focus:before {
+        content: 'h6';
+        top: 0px;
+    }
+}
+
+a {
+    text-decoration: none;
+    outline: 0;
+}
+
+a:hover {
+    outline: 0;
+}
+
+a:focus {
+    outline: thin dotted;
+}
+
+sup.md-footnote {
+    background-color: #555;
+    color: #ddd;
+}
+
+p {
+    -ms-word-wrap: break-word;
+    word-wrap: break-word;
+}
+
+p,
+ul,
+dd,
+ol,
+hr,
+address,
+pre,
+table,
+iframe,
+.wp-caption,
+.wp-audio-shortcode,
+.wp-video-shortcode {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    /* 24px */
+}
+
+audio:not([controls]) {
+    display: none;
+}
+
+[hidden] {
+    display: none;
+}
+
+::-moz-selection {
+    background: #4a89dc;
+    color: #fff;
+    text-shadow: none;
+}
+
+*.in-text-selection,
+::selection {
+    background: #4a89dc;
+    color: #fff;
+    text-shadow: none;
+}
+
+ul,
+ol {
+    padding: 0 0 0 1.875rem;
+    /* 30px */
+}
+
+ul {
+    list-style: square;
+}
+
+ol {
+    list-style: decimal;
+}
+
+ul ul,
+ol ol,
+ul ol,
+ol ul {
+    margin: 0;
+}
+
+b,
+th,
+dt,
+strong {
+    font-weight: bold;
+}
+
+i,
+em,
+dfn,
+cite {
+    font-style: italic;
+}
+
+blockquote {
+    padding-left: 1.875rem;
+    margin: 0 0 1.875rem 1.875rem;
+    border-left: solid 2px #474d54;
+    padding-left: 30px;
+    margin-top: 35px;
+}
+
+pre,
+code,
+kbd,
+tt,
+var {
+    font-size: 0.875em;
+    font-family: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;
+}
+
+code,
+tt,
+var {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+kbd {
+    padding: 2px 4px;
+    font-size: 90%;
+    color: #fff;
+    background-color: #333;
+    border-radius: 3px;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.25);
+}
+
+pre.md-fences {
+    padding: 10px 10px 10px 30px;
+    margin-bottom: 20px;
+    background: #333;
+}
+
+.CodeMirror-gutters {
+    background: #333;
+    border-right: 1px solid transparent;
+}
+
+.enable-diagrams pre.md-fences[lang="sequence"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="flow"] .code-tooltip,
+.enable-diagrams pre.md-fences[lang="mermaid"] .code-tooltip {
+    bottom: -2.2em;
+    right: 4px;
+}
+
+code,
+kbd,
+tt,
+var {
+    padding: 2px 5px;
+}
+
+table {
+    max-width: 100%;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+th,
+td {
+    padding: 5px 10px;
+    vertical-align: top;
+}
+
+a {
+    -webkit-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+}
+
+hr {
+    background: #474d54;
+    /* variable */
+}
+
+h1 {
+    margin-top: 2em;
+}
+
+a {
+    color: #e0e0e0;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #fff;
+}
+
+.md-inline-math script {
+    color: #81b1db;
+}
+
+b,
+th,
+dt,
+strong {
+    color: #DEDEDE;
+    /* variable */
+}
+
+mark {
+    background: #D3D40E;
+}
+
+blockquote {
+    color: #9DA2A6;
+}
+
+table a {
+    color: #DEDEDE;
+    /* variable */
+}
+
+th,
+td {
+    border: solid 1px #474d54;
+    /* variable */
+}
+
+.task-list {
+    padding-left: 0;
+}
+
+.md-task-list-item {
+    padding-left: 1.25rem;
+}
+
+.md-task-list-item > input {
+    top: auto;
+}
+
+.md-task-list-item > input:before {
+    content: "";
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    vertical-align: middle;
+    text-align: center;
+    border: 1px solid #b8bfc6;
+    background-color: #363B40;
+    margin-top: -0.4rem;
+}
+
+.md-task-list-item > input:checked:before,
+.md-task-list-item > input[checked]:before {
+    content: '\221A';
+    /*◘*/
+    font-size: 0.625rem;
+    line-height: 0.625rem;
+    color: #DEDEDE;
+}
+
+/** quick open **/
+.auto-suggest-container {
+    border: 0px;
+    background-color: #525C65;
+}
+
+#typora-quick-open {
+    background-color: #525C65;
+}
+
+#typora-quick-open input{
+    background-color: #525C65;
+    border: 0;
+    border-bottom: 1px solid grey;
+}
+
+.typora-quick-open-item {
+    background-color: inherit;
+    color: inherit;
+}
+
+.typora-quick-open-item.active,
+.typora-quick-open-item:hover {
+    background-color: #4D8BDB;
+    color: white;
+}
+
+.typora-quick-open-item:hover {
+    background-color: rgba(77, 139, 219, 0.8);
+}
+
+.typora-search-spinner > div {
+  background-color: #fff;
+}
+
+#write pre.md-meta-block {
+    border-bottom: 1px dashed #ccc;
+    background: transparent;
+    padding-bottom: 0.6em;
+    line-height: 1.6em;
+}
+
+.btn,
+.btn .btn-default {
+    background: transparent;
+    color: #b8bfc6;
+}
+
+.ty-table-edit {
+    border-top: 1px solid gray;
+    background-color: #363B40;
+}
+
+.popover-title {
+    background: transparent;
+}
+
+.md-image>.md-meta {
+    color: #BBBBBB;
+    background: transparent;
+}
+
+.md-expand.md-image>.md-meta {
+    color: #DDD;
+}
+
+#write>h3:before,
+#write>h4:before,
+#write>h5:before,
+#write>h6:before {
+    border: none;
+    border-radius: 0px;
+    color: #888;
+    text-decoration: underline;
+    left: -1.4rem;
+    top: 0.2rem;
+}
+
+#write>h3.md-focus:before {
+    top: 2px;
+}
+
+#write>h4.md-focus:before {
+    top: 2px;
+}
+
+.md-toc-item {
+    color: #A8C2DC;
+}
+
+#write div.md-toc-tooltip {
+    background-color: #363B40;
+}
+
+.dropdown-menu .btn:hover,
+.dropdown-menu .btn:focus,
+.md-toc .btn:hover,
+.md-toc .btn:focus {
+    color: white;
+    background: black;
+}
+
+#toc-dropmenu {
+    background: rgba(50, 54, 59, 0.93);
+    border: 1px solid rgba(253, 253, 253, 0.15);
+}
+
+#toc-dropmenu .divider {
+    background-color: #9b9b9b;
+}
+
+.outline-expander:before {
+    top: 2px;
+}
+
+#typora-sidebar {
+    box-shadow: none;
+    border-right: 1px dashed;
+    border-right: none;
+}
+
+.sidebar-tabs {
+    border-bottom:0;
+}
+
+#typora-sidebar:hover .outline-title-wrapper {
+    border-left: 1px dashed;
+}
+
+.outline-title-wrapper .btn {
+    color: inherit;
+}
+
+.outline-item:hover {
+    border-color: #363B40;
+    background-color: #363B40;
+    color: white;
+}
+
+h1.md-focus .md-attr,
+h2.md-focus .md-attr,
+h3.md-focus .md-attr,
+h4.md-focus .md-attr,
+h5.md-focus .md-attr,
+h6.md-focus .md-attr,
+.md-header-span .md-attr {
+    color: #8C8E92;
+    display: inline;
+}
+
+.md-comment {
+    color: #5a95e3;
+    opacity: 0.8;
+}
+
+.md-inline-math svg {
+    color: #b8bfc6;
+}
+
+#math-inline-preview .md-arrow:after {
+    background: black;
+}
+
+.modal-content {
+    background: var(--bg-color);
+    border: 0;
+}
+
+.modal-title {
+    font-size: 1.5em;
+}
+
+.modal-content input {
+    background-color: rgba(26, 21, 21, 0.51);
+    color: white;
+}
+
+.modal-content .input-group-addon {
+    color: white;
+}
+
+.modal-backdrop {
+    background-color: rgba(174, 174, 174, 0.7);
+}
+
+.modal-content .btn-primary {
+    border-color: var(--primary-color);
+}
+
+.md-table-resize-popover {
+    background-color: #333;
+}
+
+.form-inline .input-group .input-group-addon {
+    color: white;
+}
+
+#md-searchpanel {
+    border-bottom: 1px dashed grey;
+}
+
+/** UI for electron */
+
+.context-menu,
+#spell-check-panel,
+#footer-word-count-info {
+    background-color: #42464A;
+}
+
+.context-menu.dropdown-menu .divider,
+.dropdown-menu .divider {
+    background-color: #777777;
+    opacity: 1;
+}
+
+footer {
+    color: inherit;
+}
+
+@media (max-width: 1000px) {
+    footer {
+        border-top: none;
+    }
+    footer:hover {
+        color: inherit;
+    }
+}
+
+#file-info-file-path .file-info-field-value:hover {
+    background-color: #555;
+    color: #dedede;
+}
+
+.megamenu-content,
+.megamenu-opened header {
+    background: var(--bg-color);
+}
+
+.megamenu-menu-panel h2,
+.megamenu-menu-panel h1,
+.long-btn {
+    color: inherit;
+}
+
+.megamenu-menu-panel input[type='text'] {
+    background: inherit;
+    border: 0;
+    border-bottom: 1px solid;
+}
+
+#recent-file-panel-action-btn {
+    background: inherit;
+    border: 1px grey solid;
+}
+
+.megamenu-menu-panel .dropdown-menu > li > a {
+    color: inherit;
+    background-color: #2F353A;
+    text-decoration: none;
+}
+
+.megamenu-menu-panel table td:nth-child(1) {
+    color: inherit;
+    font-weight: bold;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(1) {
+    color: white;
+}
+
+.modal-footer .btn-default, 
+.modal-footer .btn-primary,
+.modal-footer .btn-default:not(:hover) {
+    border: 1px solid;
+    border-color: transparent;
+}
+
+.btn-primary {
+    color: white;
+}
+
+.btn-default:hover, .btn-default:focus, .btn-default.focus, .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default {
+    color: white;
+    border: 1px solid #ddd;
+    background-color: inherit;
+}
+
+.modal-header {
+    border-bottom: 0;
+}
+
+.modal-footer {
+    border-top: 0;
+}
+
+#recent-file-panel tbody tr:nth-child(2n-1) {
+    background-color: transparent !important;
+}
+
+.megamenu-menu-panel tbody tr:hover td:nth-child(2) {
+    color: inherit;
+}
+
+.megamenu-menu-panel .btn {
+    border: 1px solid #eee;
+    background: transparent;
+}
+
+.mouse-hover .toolbar-icon.btn:hover,
+#w-full.mouse-hover,
+#w-pin.mouse-hover {
+    background-color: inherit;
+}
+
+.typora-node::-webkit-scrollbar {
+    width: 5px;
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical {
+    background: rgba(250, 250, 250, 0.3);
+}
+
+.typora-node::-webkit-scrollbar-thumb:vertical:active {
+    background: rgba(250, 250, 250, 0.5);
+}
+
+#w-unpin {
+    background-color: #4182c4;
+}
+
+#top-titlebar, #top-titlebar * {
+    color: var(--item-hover-text-color);
+}
+
+.typora-sourceview-on #toggle-sourceview-btn,
+#footer-word-count:hover,
+.ty-show-word-count #footer-word-count {
+    background: #333333;
+}
+
+#toggle-sourceview-btn:hover {
+    color: #eee;
+    background: #333333;
+}
+
+/** focus mode */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
+    color: #686868 !important;
+}
+
+.on-focus-mode .md-end-block:not(.md-focus) img,
+.on-focus-mode .md-task-list-item:not(.md-focus-container)>input {
+    opacity: #686868 !important;
+}
+
+.on-focus-mode li[cid]:not(.md-focus-container){
+    color: #686868;
+}
+
+.on-focus-mode .md-fences.md-focus .CodeMirror-code>*:not(.CodeMirror-activeline) *,
+.on-focus-mode .CodeMirror.cm-s-inner:not(.CodeMirror-focused) * {
+    color: #686868 !important;
+}
+
+.on-focus-mode .md-focus,
+.on-focus-mode .md-focus-container {
+    color: #fff;
+}
+
+.on-focus-mode #typora-source .CodeMirror-code>*:not(.CodeMirror-activeline) * {
+    color: #686868 !important;
+}
+
+
+/*diagrams*/
+#write .md-focus .md-diagram-panel {
+    border: 1px solid #ddd;
+    margin-left: -1px;
+    width: calc(100% + 2px);
+}
+
+/*diagrams*/
+#write .md-focus.md-fences-with-lineno .md-diagram-panel {
+    margin-left: auto;
+}
+
+.md-diagram-panel-error {
+    color: #f1908e;
+}
+
+.active-tab-files #info-panel-tab-file,
+.active-tab-files #info-panel-tab-file:hover,
+.active-tab-outline #info-panel-tab-outline,
+.active-tab-outline #info-panel-tab-outline:hover {
+    color: #eee;
+}
+
+.sidebar-footer-item:hover,
+.footer-item:hover {
+    background: inherit;
+    color: white;
+}
+
+.ty-side-sort-btn.active,
+.ty-side-sort-btn:hover,
+.selected-folder-menu-item a:after {
+    color: white;
+}
+
+#sidebar-files-menu {
+    border:solid 1px;
+    box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.79);
+    background-color: var(--bg-color);
+}
+
+.file-list-item {
+    border-bottom:none;
+}
+
+.file-list-item-summary {
+    opacity: 1;
+}
+
+.file-list-item.active:first-child {
+    border-top: none;
+}
+
+.file-node-background {
+    height: 32px;
+}
+
+.file-library-node.active>.file-node-content,
+.file-list-item.active {
+    color: white;
+    color: var(--active-file-text-color);
+}
+
+.file-library-node.active>.file-node-background{
+    background-color: rgb(34, 34, 34);
+    background-color: var(--active-file-bg-color);
+}
+.file-list-item.active {
+    background-color: rgb(34, 34, 34);
+    background-color: var(--active-file-bg-color);
+}
+
+#ty-tooltip {
+    background-color: black;
+    color: #eee;
+}
+
+.md-task-list-item>input {
+    margin-left: -1.3em;
+    margin-top: 0.3rem;
+    -webkit-appearance: none;
+}
+
+.md-mathjax-midline {
+    background-color: #57616b;
+    border-bottom: none;
+}
+
+footer.ty-footer {
+    border-color: #656565;
+}
+
+.ty-preferences .btn-default {
+    background: transparent;
+}
+.ty-preferences .btn-default:hover {
+    background: #57616b;
+}
+
+.ty-preferences select {
+    border: 1px solid #989698;
+    height: 21px;
+}
+
+.ty-preferences .nav-group-item.active,
+.export-item.active,
+.export-items-list-control,
+.export-detail {
+    background: var(--item-hover-bg-color);
+}
+
+.ty-preferences input[type="search"] {
+    border-color: #333;
+    background: #333;
+    line-height: 22px;
+    border-radius: 6px;
+    color: white;
+}
+
+.ty-preferences input[type="search"]:focus {
+    box-shadow: none;
+}
+
+[data-is-directory="true"] .file-node-content {
+    margin-bottom: 0;
+}
+
+.file-node-title {
+    line-height: 22px;
+}
+
+.html-for-mac .file-node-open-state, .html-for-mac .file-node-icon {
+    line-height: 26px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(230, 230, 230, 0.30);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: rgba(230, 230, 230, 0.50);
+}
+
+#typora-sidebar:hover div.sidebar-content-content::-webkit-scrollbar-thumb:horizontal {
+    background: rgba(230, 230, 230, 0.30);
+}
+
+.nav-group-item:active {
+    background-color: #474d54 !important;
+}
+
+.md-search-hit {
+    background: rgba(199, 140, 60, 0.81);
+    color: #eee;
+}
+
+.md-search-hit * {
+    color: #eee;
+}
+
+#md-searchpanel input {
+    color: white;
+}
+
+.modal-backdrop.in {
+    opacity: 1;
+    backdrop-filter: blur(1px);
+}
+
+.clear-btn-icon {
+    top: 8px;
+}
+
+/* try fix https://github.com/typora/typora-issues/issues/5253 */
+.file-node-expanded>.file-node-children {
+    display: grid;
+  }
+
+.md-alert-text-note {
+    color: rgb(47, 129, 247);
+}
+.md-alert-text-important {
+    color: rgb(163, 113, 247);
+}
+.md-alert-text-warning {
+    color:  rgb(210, 153, 34);
+}</style>
+<style type='text/css'  id="style-lp">ol, ul {padding-left: 40px}</style>
+
+<title>易经d</title>
+</head>
+<body class='typora-export os-windows'><div class='typora-export-content'>
+<div id='write'  class=''><p><span>9000字深度彻解，把易经六十四卦连起来看，就是一个人的一生</span></p><p>&nbsp;</p><p><span>这是我送给大家等二份礼物，目前市面上我还没有看到过有人这么讲过！</span></p><p><span>我今天一点不会藏私，我为什敢说我在写完六十四卦解析，我把它连起来看，我产生了一种错觉，我仿佛看到了一个人的一生，跟风水玄学一毛钱关系没有，单纯就是人生智慧，</span></p><p><span>我今天就带大家，从头到尾，完完整整看一遍真正的六十四卦，看完你就明白我说的错觉，你就知道易经到底有多厉害了！</span></p><p><span>很多人读《易经》，是一卦一卦的读，跟翻书一样，一页一页的看，翻到乾卦，看乾卦。翻到困卦，看困卦。把六十四卦当成六十四个独立的小故事，六十四条零零散散的断语。看到一句吉，心生欢喜。看到一句凶，满心惶恐，这怎么可能读懂易经呢？</span></p><p><span>我先告诉你六十四卦的，卦名，排给你看下，你就从这个卦名的排列去看下，看看你能不能悟到点东西</span></p><p><span>乾、坤、屯、蒙、需、讼、师、比</span></p><p><span>小畜、履、泰、否、同人、大有、谦、豫</span></p><p><span>随、蛊、临、观、噬嗑、贲、剥、复</span></p><p><span>无妄、大畜、颐、大过、坎、离、咸、恒</span></p><p><span>遁、大壮、晋、明夷、家人、睽、蹇、解</span></p><p><span>损、益、夬、姤、萃、升、困、井</span></p><p><span>革、鼎、震、艮、渐、归妹、丰、旅</span></p><p><span>巽、兑、涣、节、中孚、小过、既济、未济密，</span></p><p><span>这就是易经六十四卦最大的秘密，如果你能把这六十四卦连起来完整看一遍，顺着卦序的因果流转从头读到尾，你就会明白：为什么我写完《易经六十四卦解析》的时候，我有了一种错觉，我仿佛看见了一个人的一生，根本不需要求神问卜，最顶级的智慧早就摆在那里了</span></p><p><span>这六十四卦，不是古人凭空写下的占卜谶语。</span></p><p><span>它是一条完整的生命长河。从天地初始，万物萌芽。到成长求索，纷争聚散。再到通达与闭塞、兴盛与凋零、磨难与觉醒。而后落入红尘人间，讲人情、伴侣、家庭、取舍、进退。一路历经丰盈、困顿、变革、警醒，走到看似圆满的那一刻，又告诉你圆满不是终点！写到这里，不得不再次感叹，易经牛批！如果中国人都懂易，多好，</span></p><p><span>一卦，就是人生里的一段境遇。</span></p><p><span>卦与卦之间虽然不同，但是环环相扣，前因生后果。</span></p><p><span>没有哪一段境遇是凭空降临的，所有的起落，都是时序推移、阴阳消长的必然。</span></p><p><span>上经三十卦，讲天地万物演化的大势，也是人从出生、成长，到历练开智的大阶段。</span></p><p><span>下经三十四卦，转入红尘人世，讲人与人之间的感应、相守、分歧、取舍，讲我们如何在世俗得失之中修心炼性。</span></p><p><span>我们从头到尾，按顺序依次来看六十四卦，来感受一下易经真正的魅力，这个层面，我目前还没有看到有人讲过，说了不藏私，那便不藏私！</span></p><p><span>第一篇章：上经三十卦，天道推演：人的一生，从开局、成长、历练、起落、觉醒</span></p><p><span>1、乾卦：人生万事，始于自强</span></p><p><span>整个宇宙、整个人生，一切的开端，都是乾道。</span></p><p><span>乾为天，代表阳气、动力、野心、生机、上进心。</span></p><p><span>人这一生，想要翻盘、想要成事、想要改变命运，首先必须要有乾卦的精气神。</span></p><p><span>乾卦六爻，写尽了所有人的一生轨迹：</span></p><p><span>潜龙勿用，是低谷沉淀。见龙在田，是初露锋芒。终日乾乾，是小有成绩不飘。或跃在渊，是人生关键抉择。飞龙在天，是人生巅峰成事状态。亢龙有悔，是很多强者最大的死穴，得意忘形，巅峰必坠</span></p><p><span>人生所有的开局靠闯，所有的结局靠稳？</span></p><p><span>没有乾的动力，你起不来。不懂乾的收敛，你又站不住。</span></p><p><span>2、坤卦：能闯是本事，能扛才是福报</span></p><p><span>有天必有地，有刚必有柔，有开创就必须得有承载。</span></p><p><span>乾教你怎么打天下，坤教你怎么守天下。</span></p><p><span>很多人一辈子很努力、很能干，却留不住财、留不住福气、做不大格局。</span></p><p><span>核心原因就是坤德太薄。心性浮躁、容不下事、扛不住压力、也沉不住气。</span></p><p><span>人生高度看乾卦，人生厚度看坤卦。</span></p><p><span>能包容、能隐忍、能承载、能兜底，你的人生才配得上大成。</span></p><p><span>3、屯卦：但凡新生，必然艰难</span></p><p><span>天地定了，万物开始生长。</span></p><p><span>但所有刚刚出生的东西，一定稚嫩、阻滞、磕磕绊绊。</span></p><p><span>创业初期、翻身初期、转行初期、改变命运初期，所有人都逃不开屯卦的状态：迷茫、无助、压力大、看不到希望。</span></p><p><span>但大家记住一句真话：难，才是新生的标配。</span></p><p><span>一帆风顺的开局，大多是平庸一生。开局有多难你，的人生往往后劲有多大</span></p><p><span>4、蒙卦：人生所有难，难在不开悟</span></p><p><span>万物初生，必然蒙昧。</span></p><p><span>人最可怕的不是贫穷、不是低谷，是认知蒙昧。</span></p><p><span>你看不懂趋势、看不懂人心、看不懂规律、看不懂自己，你就一定会被外界裹挟、被别人误导、被情绪操控、被人性拿捏。</span></p><p><span>人的一生，就是不断破蒙、不断觉醒、不断开智的过程。</span></p><p><span>不醒，一辈子糊涂受苦。一醒，瞬间清醒透彻</span></p><p><span>5、需卦：人生最大的智慧，是会等</span></p><p><span>认知没开、能力不足、时机未到，你唯一能做的，就是等待蓄力。</span></p><p><span>普通人最大的毛病就是急。急着赚钱、急着要结果、急着证明自己、急着翻身。</span></p><p><span>时机不到，越折腾越死，越急越废。</span></p><p><span>沉淀够了、能力够了、时机到了，顺势出手，一招制胜。</span></p><p><span>6、讼卦：欲望一多，是非自来</span></p><p><span>人有需求、有欲望、有攀比，就一定会有争夺、有口舌、有是非。</span></p><p><span>世间百分之九十的烦恼、内耗、烂人烂事，都来自一个字：争。</span></p><p><span>争对错、争输赢、争面子、争利益。</span></p><p><span>讼卦的终极智慧：能不争则不争，能和解则和解。争到最后，争赢了，也是输了</span></p><p><span>爱争辩的人，格局小、福气薄、运势容易乱。</span></p><p><span>7、师卦：单打独斗，难成大器</span></p><p><span>口舌纷争解决不了问题，就会形成势力、形成团队、形成阵营。</span></p><p><span>人生小成靠个人，人生大成靠团队、靠人心、靠格局、靠担当。</span></p><p><span>你想做大事，就不能只活在自己的世界里。</span></p><p><span>要学会承载、学会带领、学会包容、学会负责。</span></p><p><span>8、比卦：你靠近谁，就是什么命</span></p><p><span>有团队、有圈子，就有亲疏远近、善恶取舍。</span></p><p><span>比卦，就是择邻、择友、择师、择圈子。</span></p><p><span>人这辈子最关键的选择，不是选工作、不是选行业，是选环境、选同频的人、选圈子。</span></p><p><span>亲近正道贵人，一路高升。亲近小人浮躁，一路下坡。</span></p><p><span>9、小畜卦：所有大成，都是慢慢攒出来的</span></p><p><span>圈子稳了、人心稳了、方向稳了，开始积累了。</span></p><p><span>小畜，就是微小积累、持续沉淀、日日精进。</span></p><p><span>普通人看不起日积月累的小进步。高手都明白：人生所有厚积薄发，全都是不起眼的日复一日叠加起来的</span></p><p><span>没有小畜的沉淀，永远没有大富的承载。</span></p><p><span>10、履卦：人生行走，必须有敬畏</span></p><p><span>有积累、有能力、有底气，更要有分寸、有底线、有敬畏。</span></p><p><span>履虎尾而不咥人，什么意思？</span></p><p><span>世道凶险、人心复杂，你之所以不被伤害，不是你厉害，是你行得正、守得住、有敬畏、懂规矩。</span></p><p><span>无知无畏，是灾难的开始。心存敬畏，是人生平安的底色。</span></p><p><span>11、泰卦：人人都有顺风顺水的高光</span></p><p><span>规矩守好了、德行稳住了、积累到位了，人生自然进入泰卦。</span></p><p><span>泰，就是通顺、顺遂、贵人多、机遇多、事事顺心。</span></p><p><span>每个人这辈子，都有几年大运、高光、顺遂期。</span></p><p><span>但泰卦最残忍的真相：顺境也是最废人的时候。</span></p><p><span>人一安逸、一松懈、一骄傲、一躺平，好运马上到头，下坡马上开始。</span></p><p><span>12、否卦：顺久必困，盛久必衰</span></p><p><span>天道永远循环，没有永远的顺，也没有永远的旺。</span></p><p><span>泰极必否，是每个人都逃不开的人生规律。</span></p><p><span>当你飘了、懒了、傲了、不修德了，天道一定会让你进入闭塞、困顿、压抑、低谷。</span></p><p><span>否卦不是惩罚，而是天道在救你。</span></p><p><span>让你降温、让你清醒、让你沉淀、让你重生。</span></p><p><span>熬得过否极泰来，熬不过直接出局。</span></p><p><span>13、同人卦：低谷破局，靠合群、靠同心</span></p><p><span>人在低谷、闭塞、困顿的时候，最忌讳孤僻、抱怨、封闭、自我内耗。</span></p><p><span>单打独斗破不了大困局。</span></p><p><span>放下私心、放下执念、放下固执，合群正道、同心同德、借势借力，你才能翻盘。</span></p><p><span>14、大有卦：人心齐，事业成，人生丰盛</span></p><p><span>同心协力、顺势而为、守正而行，人生自然进入大有，财富、事业、名望、收获全部到来。</span></p><p><span>大有最警示人的一句话：人在拥有的时候，最容易迷失。</span></p><p><span>一有钱就容易狂，有了成果最容易飘，一飘，必败。</span></p><p><span>15、谦卦：六十四卦，唯一全吉之卦</span></p><p><span>人最危险的时候，就是拥有一切、小有成就的时候。</span></p><p><span>所以大有之后，必是谦卦。</span></p><p><span>整部易经最落地、最朴实、最改命的真理：傲慢招灾，谦卑纳福。</span></p><p><span>不管你多有钱、多厉害、多高位，只要你谦卑低调、空杯自省，你的人生永远不会垮。</span></p><p><span>满招损，谦受益，千古不变！</span></p><p><span>16、豫卦：懂预判、懂布局，人生才安稳</span></p><p><span>谦卑稳住心性，人才能从容观察局势、预判未来。</span></p><p><span>很多人把豫卦理解成享乐，大错特错。</span></p><p><span>豫是提前预判、提前布局、未雨绸缪。</span></p><p><span>普通人走一步看一步，高手走一步看十步。</span></p><p><span>你会布局，你的人生永远从容、永远安稳。</span></p><p><span>17、随卦：人生最大的坑，随波逐流</span></p><p><span>人在安乐顺遂的时候，最容易跟风、最容易盲从。</span></p><p><span>随卦分两种：</span></p><p><span>随俗、随欲、随大众，是下坡路。</span></p><p><span>随道、随规律、随本心、随时势，是上坡路。</span></p><p><span>绝大多数人的平庸，不是能力不行，是一辈子随波逐流、人云亦云。</span></p><p><span>18、蛊卦：安逸久了，必生隐患</span></p><p><span>长期顺从、长期安逸、长期松懈，不管是人生、事业、家庭、心性，一定会滋生积弊。</span></p><p><span>蛊，就是看不见的腐烂、看不见的漏洞、看不见的隐患。</span></p><p><span>很多人的崩盘，看着是突然倒塌，实则是长年累月不修、不查、不改，烂到了根里。千里之堤，溃于蚁穴。</span></p><p><span>19、临卦：看清问题，方能掌控人生</span></p><p><span>有弊病、有漏洞，就要直面、就要整治、就要担当。</span></p><p><span>临卦，就是格局打开、直面问题、主动掌控。</span></p><p><span>一个人什么时候开始真正成事？</span></p><p><span>不再逃避困难、不再逃避问题、不再逃避短板，敢于直面自己、直面生活、直面局势，你的运势，自然由你掌控。</span></p><p><span>20、观卦：会观察、会自省，才是真智慧</span></p><p><span>能临事，更能观事。能观外物，更能观本心。</span></p><p><span>普通人一辈子：只看别人、只看外界、只会抱怨。</span></p><p><span>高手一辈子：反观自己、觉察心性、看透局势。</span></p><p><span>看懂人心、看懂规律、看懂自己，从此就不再被动、不再迷茫、不再被消耗。</span></p><p><span>21、噬嗑卦：做人必须有锋芒、有决断</span></p><p><span>观察清楚、看清是非，就要果断出手、斩断烂事。</span></p><p><span>善良没有锋芒，就是软弱。心软没有底线，就是祸患。</span></p><p><span>该断的人际关系、该清的烂人烂事、该止的错误道路，必须果断决断！</span></p><p><span>当断不断，必受其乱。</span></p><p><span>22、贲卦：决断之后，修身立品</span></p><p><span>决断清理完乱象，就要开始修养、修饰、沉淀、立品。</span></p><p><span>贲不是虚有其表的华丽，是内外兼修、言行端正、气质沉稳、德行厚重。</span></p><p><span>外修举止，内修心性，方能长久立身于世。</span></p><p><span>23、剥卦：浮华不实，必然剥落</span></p><p><span>一个人如果只重外表、只重光鲜、只重虚名，内里空虚、德行不够、根基不牢，规律一定会层层剥落，把不属于你的东西全部剥走。</span></p><p><span>外在的风光都是虚的。内在的沉淀、德行、根基，才是你的真命运。</span></p><p><span>24、复卦：人生再惨，都能绝地重生</span></p><p><span>哪怕被剥到底、跌到谷底、一无所有、全盘皆输，只要本心不灭、初心还在、良知未丢，就会一阳来复，绝地重生。</span></p><p><span>这是易经最温柔、最有力量的天道：人生没有彻底的结束。只要你不肯认输，低谷之后，必是再起。</span></p><p><span>25、无妄卦：重生之后，最怕妄念重生</span></p><p><span>绝地翻盘之后，很多人容易心态飘、想法贪、欲望疯、妄想多。</span></p><p><span>无妄，就是不妄想、不妄动、不贪求、不折腾。</span></p><p><span>人一辈子大部分灾难，都是痴心妄想、强行索取招来的。</span></p><p><span>守正踏实、安分精进、顺其自然，人生无灾无咎、稳稳上升。</span></p><p><span>26、大畜卦：踏实守正，方能大德大蓄</span></p><p><span>不妄不躁、守正笃行，你积累的就不再是小钱小利，而是德行、格局、智慧、大运。</span></p><p><span>小畜蓄财，大畜蓄德。</span></p><p><span>能力决定你能赚多少，德行决定你能守多久、走多远。</span></p><p><span>27、颐卦：最好的滋养，永远是自我精进</span></p><p><span>德蓄够了、格局大了，更要懂得颐养身心、滋养本心。</span></p><p><span>靠别人扶持、靠别人提携、靠别人渡你，都不长久。</span></p><p><span>自养、自修、自渡、自强，才是一辈子的本事。</span></p><p><span>懂得自律、懂得休养、懂得沉淀，你的精气神、运势、磁场，自然会越来越旺。</span></p><p><span>28、大过卦：大成之前，必有大磨难</span></p><p><span>当你要承载大事业、大格局、大命运之前，天道一定会给你一场常人扛不住的考验。</span></p><p><span>大过，就是大压力、大孤独、大动荡、大波折。</span></p><p><span>凡人遇大过则崩，强者遇大过则立。</span></p><p><span>磨难越大，你的格局你的承载力就越大。</span></p><p><span>29、坎卦：人生大成，必经层层险难</span></p><p><span>大过之后，重险叠至。</span></p><p><span>坎为险、为困、为磨砺、为坎坷。</span></p><p><span>成年人的世界，没有一帆风顺。</span></p><p><span>所有顶级高手、所有逆袭之人，都是走过无数坎坷、熬过无数黑夜、扛过无数压力走出来的。</span></p><p><span>熬得过层层险难，方能承载层层光明。</span></p><p><span>30、离卦：熬尽黑暗，终得通透光明</span></p><p><span>坎险至极，必生光明。</span></p><p><span>离为火、为明、为智、为觉醒。</span></p><p><span>所有黑暗、所有磨难、所有低谷，最终的目的，不是折磨你，是开你的智慧、醒你的人心、亮你的前路。</span></p><p><span>熬过千难万险，你不再懵懂、不再迷茫、不再愚痴。</span></p><p><span>你通透了、清醒了、笃定了，你的人生从此截然不同</span></p><p><span>第二篇章：下经三十四卦｜红尘修行：人情、得失、取舍、修心、终局轮回</span></p><p><span>上经三十卦，讲天地大势、讲客观规律、讲人生起落的天道。</span></p><p><span>下经三十四卦，完全落地红尘，讲感情、讲家庭、讲相处、讲得失、讲进退、讲修行。</span></p><p><span>全是我们每个人，日日在经历的人生百态。</span></p><p><span>31、咸卦：世间所有相遇，都是同频感应</span></p><p><span>历经天道磨砺、心性觉醒，人开始进入人情世界、缘分世界、关系世界。</span></p><p><span>咸，就是感应、缘分、同频、相知。</span></p><p><span>你是什么心性、什么磁场、什么认知，你就会吸引什么样的人、遇见什么样的缘分。</span></p><p><span>福缘自召，孽缘亦自召。</span></p><p><span>32、恒卦：短暂相遇易得，长久坚守最难</span></p><p><span>有相遇、有相知，想要长久，必须有恒。</span></p><p><span>普通人一生失败的核心：三分钟热度、频繁换道、半途而废、心浮气躁。</span></p><p><span>世间所有大成、所有真情、所有事业、所有福报，全靠持之以恒、长期坚守。</span></p><p><span>没有恒力，一切皆是空谈。</span></p><p><span>33、遁卦：人生最高智慧，知退、知藏、知忍</span></p><p><span>长久相处、长久奔波、长久奋进，人一定会疲惫、一定会阻滞、一定会受限。</span></p><p><span>这时就要懂遁道：不是逃避，是适时退让、藏锋守拙、蓄力等待。</span></p><p><span>该争不争错失机会，该退不退惹祸上身。</span></p><p><span>懂藏、懂忍、懂退，才是顶级人生智慧。</span></p><p><span>34、大壮卦：蛰伏蓄力，必有奋起之时</span></p><p><span>懂得退让蛰伏，不是懦弱，是蓄力。</span></p><p><span>蓄力到位，自然阳气大壮、势力回升、气势再起。</span></p><p><span>人有力量、有能力、有底气，但大壮卦最大戒律：有力不可尽使，有势不可尽逞。</span></p><p><span>恃强跋扈、狂妄嚣张，必遭反噬。</span></p><p><span>35、晋卦：顺势而上，稳步进阶</span></p><p><span>心气稳定、实力足够、时机对了，人生自然稳步晋升、步步高升</span></p><p><span>人生所有的翻盘，从来不是一蹴而就，是顺势而为、稳中精进、日日上升。</span></p><p><span>36、明夷卦：木秀于林，风必摧之</span></p><p><span>你越优秀、越通透、越出众、越上升，越容易被嫉妒、被非议、被打压、被抹黑。</span></p><p><span>明夷就是光明受损、才华被藏、心志被抑。</span></p><p><span>很多人在这里委屈、崩溃、不甘、放弃。</span></p><p><span>真正的高手都懂：暗处修心、低谷蓄力、不争不辩、静待天时。</span></p><p><span>时间，终会还给你所有清白与荣光。</span></p><p><span>37、家人卦：外有风浪，家为根本</span></p><p><span>在外受挫、在外奔波、在外历经风雨，人最终的归宿、最终的底气，永远是家。</span></p><p><span>家道不和，万事难兴。</span></p><p><span>修身、齐家，方能立业行天下。</span></p><p><span>家庭安稳、心性安稳，你的人生才有根、才有福。</span></p><p><span>38、睽卦：人与人不同，本是常态</span></p><p><span>同一个家庭、同一个圈子、同一段关系，人与人的认知、三观、想法、格局，必然不同。</span></p><p><span>睽，就是差异、分歧、不合、对立。</span></p><p><span>普通人纠结对错、强求认同、非要争输赢。</span></p><p><span>高手接纳差异、求同存异、不争不辩、包容万象。</span></p><p><span>允许一切不同，才是顶级通透。</span></p><p><span>39、蹇卦：分歧不解，必行路难</span></p><p><span>人与人隔阂越深、执念越重、对立越久，人生之路必然寸步难行、诸事阻滞、压力缠身。</span></p><p><span>蹇，就是艰难、困顿、走投无路。</span></p><p><span>人在蹇卦之时，切忌硬扛、切忌固执、切忌封闭。</span></p><p><span>懂得求助、懂得变通、懂得低头、懂得等待，方能破局。</span></p><p><span>40、解卦：困局至极，必然松动</span></p><p><span>再深的困顿、再久的阻滞、再重的压力，都不会永久困住一个人。</span></p><p><span>天道循环，困极必解、否极泰来。</span></p><p><span>所有熬不住的黑夜，终会天亮。所有跨不过的难关，终会消散。</span></p><p><span>稳住心神，一切皆可解脱。</span></p><p><span>41、损卦：解脱之后，必先学会取舍</span></p><p><span>困境解开，人最该修的就是损道。</span></p><p><span>删掉欲望、删掉执念、删掉浮躁、删掉无效社交、删掉内耗。</span></p><p><span>人生背负越多，活得越累。</span></p><p><span>懂得减损、懂得放下、懂得舍弃，人生瞬间通透、轻盈、自在。</span></p><p><span>42、益卦：越懂取舍，越得增益</span></p><p><span>主动损己、主动放下、主动利他、主动让利，看似吃亏，实则最大增益。</span></p><p><span>天道最公平：利他者终利己，舍小者得大。</span></p><p><span>你越愿意付出、越愿意成全、越愿意包容，你的福报、贵人、格局、运势，就越厚。</span></p><p><span>43、夬卦：人生必须果断清理糟粕</span></p><p><span>增益之后，人心更稳、格局更大、眼光更透，这时必须果断决断、彻底清理。</span></p><p><span>烂人、烂事、烂习惯、烂执念、烂情绪，当断不断，必受其乱。</span></p><p><span>人生干净，运势才顺。内心纯粹，福气才来。</span></p><p><span>44、姤卦：清空自己，必遇新缘新局</span></p><p><span>你把旧的糟粕清理干净、把内心腾空、把心性修好，新的机遇、新的贵人、新的缘分、新的局势，自然到来。</span></p><p><span>你是什么层次，就遇什么机缘。</span></p><p><span>你是什么心性，就吸引什么样的人</span></p><p><span>45、萃卦：同道汇聚，贵人自来</span></p><p><span>良缘相遇、正道相合、心性同频，自然同德荟萃、贵人相聚、能量汇聚。</span></p><p><span>不用刻意攀附谁、讨好谁、追逐谁。</span></p><p><span>你只管修自己、提升自己、沉淀自己，优秀的人、正向的磁场、高端的圈子，自动向你靠拢。</span></p><p><span>46、升卦：聚势聚力，节节攀升</span></p><p><span>贵人相助、同道同行、势能汇聚，你的人生自然稳步抬升、层层进阶、步步走高。</span></p><p><span>人生真正的上升，不是硬闯、不是硬拼、不是硬熬，是修心、聚人、顺势、借势。</span></p><p><span>47、困卦：升久必困，顺久必磨</span></p><p><span>人生上升太久、顺遂太久、得到太多，规律必然降下困顿磨难，磨你的心性、磨你的根基、清你的浮躁。</span></p><p><span>困，不是终点。困，是规律让你停下来，看一看，想一想，你走的路对不对。</span></p><p><span>困卦告诉你：困的时候，别乱动，别乱说，别乱求。守住自己，等通的时候来</span></p><p><span>48、井卦：困到极处，往回走，往深处挖</span></p><p><span>困卦讲的是外面走不通了。走不通了怎么办？不是继续往外撞，是往回走，往深处挖。</span></p><p><span>井卦，就是那口井。城可以迁，井搬不走。</span></p><p><span>你人可以换地方、换行业、换圈子，但你身上那口井，得自己挖好。</span></p><p><span>你困的时候，别到处找水。你外面没水，不是外面没水，是你自己那口井没挖到位。</span></p><p><span>井卦告诉你：困到极处，别往外求，往内挖。挖到深处，活水自然来。</span></p><p><span>49、革卦：井水养人，但不能一直不变</span></p><p><span>井挖好了，水有了，人活了。但活久了，水会旧，人会懒，事会腐。</span></p><p><span>50、鼎卦：破旧之后，必须立新</span></p><p><span>革是把旧的砸了。鼎是把新的铸起来。</span></p><p><span>砸容易，铸难。砸是一时之勇，铸是一生之功。</span></p><p><span>鼎有三条腿。一条是本事，一条是德行，一条是人心。三足立稳，鼎才不倒。</span></p><p><span>你破了旧局，立不起新局，等于白破。</span></p><p><span>鼎卦告诉你：变完之后，要立得住。立得住，才是真本事。</span></p><p><span>51、震卦：立稳之后，必来一场震动</span></p><p><span>鼎立稳了，你以为没事了？不。天会打雷。</span></p><p><span>震卦，就是那一声惊雷。它不跟你商量，不给你准备。它来了，你只能接。</span></p><p><span>但震不是坏事。雷打下来，是吓你，也是醒你。冬天打雷，春天就近了。人受一惊，反而清醒了。</span></p><p><span>震卦告诉你：惊，是让你醒。不是让你陷。惊完能笑，就是本事。</span></p><p><span>52、艮卦：震完之后，必须停</span></p><p><span>震完了，你怕了，你惊了，你接住了。然后呢？然后你得停。</span></p><p><span>艮卦，就是山。就是止。</span></p><p><span>该停的时候，停。该静的时候，静。该不动的时候，不动。</span></p><p><span>不是你没力气动，是你能忍住不动。</span></p><p><span>艮卦告诉你：止，不是不动。止，是不乱动。</span></p><p><span>山不动，但山上有树，树上有鸟，鸟在飞。你不动，但你的世界在动。</span></p><p><span>53、渐卦：停完之后，一步一步往前走</span></p><p><span>艮卦让你停。停够了，你得走。但走，不能急。</span></p><p><span>渐卦，就是慢慢来。</span></p><p><span>山上的树，不是一天长起来的。是一寸一寸，一年一年，从石缝里扎下根，迎着风，慢慢长高的。</span></p><p><span>风一年一年地吹，树一年一年地长。长到最后，树比山高。</span></p><p><span>渐卦告诉你：慢，不是不走。慢，是走得稳。稳了，才走得远。</span></p><p><span>54、归妹卦：走远了，要找个归宿</span></p><p><span>渐卦让你一步一步走，走到高处。走到高处之后，你得有个归宿。</span></p><p><span>归妹，就是归宿。就是嫁女。就是走完之后，找到那个能安身的地方。</span></p><p><span>但归妹告诉你：归宿不是终点。归宿，是另一段路的开始。</span></p><p><span>你归了，不是完了。你归了，是新的开始了。</span></p><p><span>归妹卦告诉你：归，是找地方。慎，是别急。你急了，归就是坑。你慎了，归就是家。</span></p><p><span>55、丰卦：归宿之后，迎来丰盛</span></p><p><span>归妹找到了归宿。归宿之后，是丰盛。</span></p><p><span>丰卦，就是盛大。就是丰盛。就是光要亮到极致，声响到极致。</span></p><p><span>但《易经》告诉你：丰，不是让你享受盛大。是让你在盛大里，看见盛大的尽头。</span></p><p><span>日中则昃，月满则亏。你到了丰盛处，就要小心了。</span></p><p><span>丰卦告诉你：盛的时候，别得意。盛的时候，要看见衰。看见衰，才能守住盛。</span></p><p><span>56、旅卦：丰盛之后，走出去</span></p><p><span>丰卦让你盛了。盛了之后，你得走。</span></p><p><span>旅卦，就是旅行。就是漂泊。就是走出去。</span></p><p><span>但走出去，不是旅游。是漂泊。你没有根，你没有靠，你只有自己。</span></p><p><span>旅卦告诉你：出门在外，守住自己。守住了，走到哪都是家。守不住，走到哪都是漂泊。</span></p><p><span>57、巽卦：走完了，得找入口</span></p><p><span>旅卦让你走了。走完了，你得进。</span></p><p><span>巽卦，就是风。就是入。就是走完之后，找到入口。</span></p><p><span>风不跟墙较劲，风找缝。你找缝，你就进得去。你跟墙较劲，你就撞死。</span></p><p><span>巽卦告诉你：顺着来，才入得去。硬着来，就撞墙。</span></p><p><span>58、兑卦：进去之后，心生欢喜</span></p><p><span>巽卦让你入了。入了之后，你开心。</span></p><p><span>兑卦，就是悦。就是开心。就是进去之后，心生欢喜。</span></p><p><span>但兑卦告诉你：悦，不是让你傻乐。是让你在乐里，守住正。</span></p><p><span>悦得正，就是亨。悦不正，就是邪。邪了，就凶。</span></p><p><span>兑卦告诉你：真正的喜悦，是平和的。不是大笑，是微笑。不是热闹，是舒服。</span></p><p><span>59、涣卦：悦完之后，人心会散</span></p><p><span>兑卦让你悦了。悦完之后，要散。</span></p><p><span>涣卦，就是涣散。就是离散。就是悦完之后，人心会散。</span></p><p><span>但涣卦告诉你：散，不是坏事。散是聚的开始。</span></p><p><span>风不吹，水不流。水不流，就臭了。散一散，反而活了。</span></p><p><span>散得对，才能聚得好。</span></p><p><span>涣卦告诉你：该散的小群，散。散了小群，才能聚大群。</span></p><p><span>60、节卦：聚完之后，要懂得节</span></p><p><span>涣卦让你散了，聚了。聚完之后，要有节。</span></p><p><span>节卦，就是节制。就是节度。就是聚完之后，要懂得节。</span></p><p><span>节，就是度。不是不让你聚，是让你聚得有度。不是不让你有，是让你有得有分寸。</span></p><p><span>节得对，路就通。节得苦，路就断。</span></p><p><span>节卦告诉你：节，不能苦。苦节，就是病。节到恰到好处，才是真节。</span></p><p><span>61、中孚卦：节完之后，用诚立身</span></p><p><span>节卦让你守住了分寸。守住分寸之后，你得立信。</span></p><p><span>中孚，就是诚信。就是信任。就是节完之后，用诚立身。</span></p><p><span>诚在内，信在外。你心里诚，别人才能信你。你心里不诚，你说得再好，别人也能感觉到。</span></p><p><span>中孚告诉你：立信先立心。心里不纯，信就是假的。</span></p><p><span>62、小过卦：立完之后，可以稍微过一点</span></p><p><span>中孚让你立住了信。立住信之后，你可以稍微过一点。</span></p><p><span>小过，就是小过失，就是小超越。</span></p><p><span>不是让你犯大错，是让你在小事上，稍微松一点，稍微让一点，稍微低一点。</span></p><p><span>大事不能过，小事可以过。往上不能过，往下可以过。</span></p><p><span>小过告诉你：过，别过太多。你过太多，就什么都没了。</span></p><p><span>63、既济卦：过完之后，事成了</span></p><p><span>小过让你往前走了一步。走完这一步，事成了。</span></p><p><span>既济，就是成功。就是完成。就是过完之后，事成了。</span></p><p><span>但《易经》告诉你：成了，不是结束。成了，是最危险的开始。</span></p><p><span>初吉终乱。你成了之后，松了，就乱了。你成了之后，守了，才叫真成。</span></p><p><span>既济告诉你：成了，先慢下来。慢下来，才稳。</span></p><p><span>64、未济卦：成了之后，还有没完</span></p><p><span>既济让你成了。成了之后，还有没完。</span></p><p><span>未济，就是没完。就是未完。就是成了之后，还有没完的事。</span></p><p><span>但《易经》把未济放在最后一卦，告诉你：没完，不是坏事。没完，才是常态。你完成一个阶段就会进入下一个阶段</span></p><p><span>天地之间，没有一件事是真正完了的。一件事完了，另一件事就开始了。</span></p><p><span>未济告诉你：人生没有终点。你走一步，就是一步。</span></p><p><span>六十四卦，简单的把它连起来给大家看了一遍，感受到易经的魅力了吗？专属会员有我写的易经全解析，你要是把那个连起来看，更加透彻得不行，这就是我说为什么我写完了六十四卦解析，我有一种错觉的原因，真的把人一生当中会遇到到的处境，好的坏的，以及最优解早就写好了！</span></p><p><span>能看到这里的人，恭喜你，真的恭喜你，绝对是很有智慧的，一般人看不到这里的，给你一个赞</span></p><p><span>我是行者曾。</span></p><p><span>只讲规律，也讲人心。</span></p><p><span>同频之人终会相遇，点个关注呗，下期再见。</span></p></div></div>
+</body>
+</html>
